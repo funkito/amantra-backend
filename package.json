@@ -1,0 +1,36 @@
+{
+  "name": "amantra-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend base para Amantra con Node.js, Express, Prisma y MariaDB.",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "build": "prisma generate",
+    "start": "node src/server.js",
+    "seed:admin": "node src/scripts/seed-admin.js",
+    "seed:demo": "node src/scripts/seed-demo.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate:dev": "prisma migrate dev",
+    "prisma:migrate:deploy": "prisma migrate deploy",
+    "prisma:db:push": "prisma db push",
+    "prisma:studio": "prisma studio"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.4.1",
+    "bcryptjs": "^3.0.2",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "mysql2": "^3.15.2",
+    "sharp": "^0.34.5",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "prisma": "^6.4.1"
+  }
+}

@@ -1,0 +1,8 @@
+import { AppError } from '../lib/app-error.js';
+
+/**
+ * Fallback route error when no route matches the request.
+ */
+export function notFoundMiddleware(req, _res, next) {
+  next(new AppError(`Route not found: ${req.method} ${req.originalUrl}`, 404));
+}
