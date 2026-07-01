@@ -46,12 +46,31 @@ function mapPublicProduct(product) {
   };
 }
 
+function sanitizePublicBlogContent(content) {
+  if (!content || typeof content !== 'object' || content.accessType !== 'PAID_WORKSHOP') {
+    return content;
+  }
+
+  const {
+    body: _body,
+    blocks: _blocks,
+    videoUrl: _videoUrl,
+    ...publicContent
+  } = content;
+
+  return {
+    ...publicContent,
+    body: '',
+    blocks: [],
+  };
+}
+
 function mapPublicBlogPost(post) {
   return {
     id: post.id,
     title: post.title,
     slug: post.slug,
-    content: post.content,
+    content: sanitizePublicBlogContent(post.content),
     excerpt: extractExcerpt(post.content),
     coverImage: extractCoverImage(post.content),
     createdAt: post.createdAt,
